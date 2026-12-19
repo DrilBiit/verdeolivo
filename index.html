@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verde Olivo — Verdulería & Dietética en Paraná</title>
+  <meta name="description" content="Frutas y verduras frescas, yogures y ensaladas caseras, y dietética fraccionada en Corrientes 536, Paraná. Envío sin cargo en zona céntrica. 15% OFF jubilados y estudiantes. Pedí por WhatsApp." />
+  <meta name="theme-color" content="#384808" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo/logo_simplificado.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" aria-label="Verde Olivo - Inicio">
+        <span class="logo-medallion logo-medallion--sm">
+          <img src="assets/logo/verde_olivo_logo_sm.webp" alt="Logo Verde Olivo" width="44" height="44" decoding="async" />
+        </span>
+        <span class="brand-wordmark">
+          <span class="wordmark-serif">verde</span>
+          <span class="wordmark-script">olivo</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#ofertas">Ofertas</a>
+        <a href="#productos">Precios</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#local">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar entre modo claro crema y modo oscuro verde olivo" title="Cambiar tema">
+          <span class="theme-toggle__icon" id="themeIcon" aria-hidden="true">☀️</span>
+          <span class="theme-toggle__label" id="themeLabel">Crema</span>
+        </button>
+
+        <button class="cart-trigger" id="cartToggle" type="button" aria-label="Abrir carrito de compras" aria-controls="cartDrawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-trigger__text">Pedido</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-pill">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span>Corrientes 536 · Paraná · Abierto 9 a 13 y 17 a 21:30 hs</span>
+          </div>
+
+          <h1 class="hero-title">
+            Frescura de hoy,<br />
+            <span class="title-accent">recién elegida</span> para tu mesa.
+          </h1>
+
+          <p class="hero-lead">
+            Verdulería &amp; dietética de barrio con curaduría diaria, yogures y ensaladas caseras,
+            y armado rápido de pedidos. Elegí tus productos, marcá tu ubicación y mandalo directo por WhatsApp.
+          </p>
+
+          <div class="hero-perks">
+            <div class="perk-chip perk-chip--citrus">
+              <strong>Envío sin cargo</strong> · Zona céntrica
+            </div>
+            <div class="perk-chip perk-chip--leaf">
+              <strong>15% OFF</strong> · Jubilados y estudiantes
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#productos" class="btn btn-citrus btn-lg">
+              Ver precios y armar pedido
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="https://wa.me/5493454125858?text=Hola%20Verde%20Olivo!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
+              Pedir por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-card">
+            <img
+              src="assets/img/hero_vasos.webp"
+              alt="Vasos de ensalada de frutas y yogur natural con granola junto a cajones de frutas frescas en Verde Olivo"
+              width="1000"
+              height="1250"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <div class="hero-card__overlay"></div>
+
+            <!-- Floating official logo seal -->
+            <div class="hero-seal" title="Verde Olivo — Verdulería & Dietética">
+              <img src="assets/logo/verde_olivo_logo.webp" alt="Sello oficial Verde Olivo" width="128" height="128" />
+            </div>
+
+            <!-- Floating highlight sticker -->
+            <button class="hero-sticker" type="button" id="quickPromoBtn">
+              <span class="sticker-kicker">🔥 OFERTA DEL DÍA</span>
+              <span class="sticker-main">Naranja 2 kg × $2.200</span>
+              <span class="sticker-action">Tocá para sumar →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>ENVÍO SIN CARGO EN ZONA CÉNTRICA</span><b>✦</b>
+        <span>15% OFF JUBILADOS Y ESTUDIANTES</span><b>✦</b>
+        <span>NARANJA 2 KG × $2.200</span><b>✦</b>
+        <span>YOGURES Y ENSALADAS CASERAS</span><b>✦</b>
+        <span>DIETÉTICA FRACCIONADA</span><b>✦</b>
+        <span>CORRIENTES 536 · PARANÁ</span><b>✦</b>
+        <span>ENVÍO SIN CARGO EN ZONA CÉNTRICA</span><b>✦</b>
+        <span>15% OFF JUBILADOS Y ESTUDIANTES</span><b>✦</b>
+        <span>NARANJA 2 KG × $2.200</span><b>✦</b>
+        <span>YOGURES Y ENSALADAS CASERAS</span><b>✦</b>
+        <span>DIETÉTICA FRACCIONADA</span><b>✦</b>
+        <span>CORRIENTES 536 · PARANÁ</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- Highlights & Offers Bento Grid -->
+    <section class="section" id="ofertas">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Destacados &amp; Ofertas</span>
+            <h2>Lo más tentador de <span class="script-inline">Verde Olivo</span></h2>
+          </div>
+          <p class="section-sub">
+            Aprovechá las promos vigentes y sumá nuestros favoritos listos para disfrutar en cualquier momento.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Offer Card 1: Naranja Promo -->
+          <article class="bento-card bento-card--offer reveal">
+            <div class="bento-tag bento-tag--citrus">🔥 PROMO ACTIVA</div>
+            <h3>Naranja de jugo</h3>
+            <p class="bento-price-big">2 kg <span>× $2.200</span></p>
+            <p class="bento-desc">Individual a $1.500/kg. Llevando 2 kg o más, se aplica la promo automáticamente en tu carrito.</p>
+            <button class="btn btn-dark-on-citrus" type="button" data-add-promo="Naranja">
+              + Sumar 2 kg en promo
+            </button>
+          </article>
+
+          <!-- Highlight Card 2: Yogures & Ensaladas -->
+          <article class="bento-card bento-card--media reveal">
+            <img src="assets/img/vasos_duo.webp" alt="Ensalada de frutas y yogur con granola de elaboración propia" width="760" height="950" loading="lazy" decoding="async" />
+            <div class="bento-media-scrim"></div>
+            <div class="bento-media-content">
+              <div class="bento-tag bento-tag--leaf">ELABORACIÓN PROPIA</div>
+              <h3>Vasos listos para llevar</h3>
+              <p>Yogur natural con granola y chía, y ensalada de frutas frescas del día. Ideal para desayuno o post-entreno.</p>
+              <button class="btn btn-cream-sm" type="button" data-add-special="Vaso de yogur con granola|Elaboración propia — consultar precio del día por WhatsApp">
+                + Sumar al pedido
+              </button>
+            </div>
+          </article>
+
+          <!-- Highlight Card 3: Dietética -->
+          <article class="bento-card bento-card--media reveal">
+            <img src="assets/img/dietetica_mix.webp" alt="Frutos secos, granola, almendras y mix premium de Verde Olivo" width="800" height="1000" loading="lazy" decoding="async" />
+            <div class="bento-media-scrim"></div>
+            <div class="bento-media-content">
+              <div class="bento-tag bento-tag--gold">DIETÉTICA</div>
+              <h3>Frutos secos &amp; granolas</h3>
+              <p>Almendras, maní tostado, granola crocante, mix de nueces y mix premium fraccionados en el local.</p>
+              <button class="btn btn-cream-sm" type="button" data-add-special="Mix de frutos secos / Granola|Dietética fraccionada — consultar variedad y precio por WhatsApp">
+                + Consultar y sumar
+              </button>
+            </div>
+          </article>
+
+          <!-- Benefit Card 4: 15% OFF -->
+          <article class="bento-card bento-card--benefit reveal">
+            <div class="bento-tag bento-tag--leaf">BENEFICIO VIGENTE</div>
+            <div class="benefit-number">15%<span>OFF</span></div>
+            <h3>Jubilados y estudiantes</h3>
+            <p>Activalo ahora en tu carrito y mostrá tu credencial o DNI al retirar o recibir tu pedido.</p>
+            <button class="btn btn-primary" type="button" id="toggleDiscountFromCard">
+              Aplicar 15% OFF al pedido
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Prices -->
+    <section class="section section--alt" id="productos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Lista de precios actualizada</span>
+            <h2>Armá tu pedido <span class="script-inline">a tu gusto</span></h2>
+          </div>
+          <p class="section-sub" id="catalogMeta">
+            Precios en pesos argentinos (ARS) tomados de nuestra lista oficial.
+          </p>
+        </div>
+
+        <!-- Controls -->
+        <div class="catalog-controls reveal">
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar por categoría">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-filter="todos">Todos</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="ofertas">🔥 Ofertas</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="frutas">Frutas</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="verduras">Verduras</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="especiales">Especiales</button>
+          </div>
+
+          <div class="search-sort-row">
+            <label class="search-box" aria-label="Buscar producto">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Buscar naranja, tomate, banana..." autocomplete="off" />
+            </label>
+
+            <select id="sortSelect" class="sort-select" aria-label="Ordenar productos">
+              <option value="featured">Ordenar: Destacados</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+              <option value="name-asc">Nombre A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="products-grid" id="productsGrid" aria-live="polite">
+          <!-- Populated dynamically by app.js from data/precios.json -->
+        </div>
+
+        <p class="catalog-footnote">
+          * Algunas unidades marcadas como "a confirmar" se validan al momento de armar tu pedido por WhatsApp. Los precios pueden variar según stock fresco del día.
+        </p>
+      </div>
+    </section>
+
+    <!-- Location Selector Section -->
+    <section class="section" id="ubicacion">
+      <div class="container">
+        <div class="location-shell reveal">
+          <div class="location-copy">
+            <span class="eyebrow">Ubicación &amp; Entrega</span>
+            <h2>¿Dónde te <span class="script-inline">llevamos</span> tu pedido?</h2>
+            <p>
+              Elegí si preferís retirar por el local o recibirlo en tu casa. Esta información se agrega automáticamente cuando tocás <strong>Enviar pedido por WhatsApp</strong>.
+            </p>
+
+            <div class="delivery-badge" id="deliveryStatusCard">
+              <span class="delivery-badge__icon" aria-hidden="true">🚲</span>
+              <div>
+                <strong id="deliveryStatusTitle">Envío sin cargo en zona céntrica</strong>
+                <p id="deliveryStatusDesc">Ingresá tu dirección en Paraná o compartí tu ubicación actual.</p>
+              </div>
+            </div>
+
+            <div class="quick-hours">
+              <span><strong>Local:</strong> Corrientes 536, Paraná</span>
+              <span><strong>Horarios:</strong> 9:00–13:00 y 17:00–21:30 hs</span>
+            </div>
+          </div>
+
+          <form class="location-form" id="locationForm" novalidate>
+            <div class="mode-switch" role="radiogroup" aria-label="Modalidad de entrega">
+              <button type="button" class="mode-btn is-active" data-mode="envio" aria-pressed="true">
+                🛵 Envío a domicilio
+              </button>
+              <button type="button" class="mode-btn" data-mode="retiro" aria-pressed="false">
+                🏪 Retiro en el local
+              </button>
+            </div>
+
+            <div id="deliveryFields">
+              <div class="field-group">
+                <label for="zoneSelect">Zona / Barrio de Paraná</label>
+                <select id="zoneSelect">
+                  <option value="Zona céntrica (Envío sin cargo)">Zona céntrica — Envío sin cargo</option>
+                  <option value="Barrio Rocamora">Barrio Rocamora (confirmar envío)</option>
+                  <option value="Barrio Mariano Moreno">Barrio Mariano Moreno (confirmar envío)</option>
+                  <option value="Barrio Parque Urquiza">Barrio Parque Urquiza (confirmar envío)</option>
+                  <option value="Barrio San Agustín">Barrio San Agustín (confirmar envío)</option>
+                  <option value="Otro barrio de Paraná">Otro barrio de Paraná (confirmar envío)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="addressInput">Dirección (calle y altura)</label>
+                <input type="text" id="addressInput" placeholder="Ej: San Martín 820, depto 2B" autocomplete="street-address" />
+              </div>
+
+              <div class="field-group">
+                <label for="referenceInput">Referencia / indicaciones (opcional)</label>
+                <input type="text" id="referenceInput" placeholder="Ej: Portón negro, tocar timbre 2" />
+              </div>
+
+              <button type="button" class="btn btn-outline btn-full" id="geoBtn">
+                📍 Usar mi ubicación actual (GPS)
+              </button>
+              <p class="geo-feedback" id="geoFeedback" aria-live="polite"></p>
+            </div>
+
+            <div id="pickupNotice" class="pickup-notice" hidden>
+              <strong>¡Te esperamos en Corrientes 536, Paraná!</strong>
+              <p>Armamos tu pedido para que pases a retirarlo sin demora de 9:00 a 13:00 hs o de 17:00 a 21:30 hs.</p>
+            </div>
+
+            <div class="location-actions">
+              <button type="button" class="btn btn-citrus btn-full" id="saveLocationAndOpenCart">
+                Confirmar ubicación y ver mi pedido →
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local & Contacts -->
+    <section class="section section--alt" id="local">
+      <div class="container local-grid">
+        <div class="local-photo reveal">
+          <img
+            src="assets/img/local_frente.webp"
+            alt="Frente del local Verde Olivo en Corrientes 536, Paraná, con cajones de madera y frutas frescas"
+            width="960"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="local-photo__badge">Corrientes 536 · Paraná</div>
+        </div>
+
+        <div class="local-info reveal">
+          <span class="eyebrow">Nuestro Local &amp; Contacto</span>
+          <h2>Vení a elegir lo más <span class="script-inline">fresco</span> del día</h2>
+          <p class="section-sub">
+            Atención cercana de barrio, mercadería seleccionada todos los días y respuesta rápida por WhatsApp.
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-icon" aria-hidden="true">📍</span>
+              <div>
+                <strong>Dirección</strong>
+                <span>Corrientes 536, Paraná, Entre Ríos</span>
+              </div>
+            </li>
+            <li>
+              <span class="contact-icon" aria-hidden="true">🕒</span>
+              <div>
+                <strong>Horarios</strong>
+                <span>9:00 a 13:00 hs y 17:00 a 21:30 hs</span>
+              </div>
+            </li>
+            <li>
+              <span class="contact-icon" aria-hidden="true">📲</span>
+              <div>
+                <strong>WhatsApp pedidos</strong>
+                <a href="https://wa.me/5493454125858" target="_blank" rel="noopener noreferrer">+54 9 345 412-5858</a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-icon" aria-hidden="true">📸</span>
+              <div>
+                <strong>Instagram</strong>
+                <a href="https://www.instagram.com/verdeolivo.ok/" target="_blank" rel="noopener noreferrer">@verdeolivo.ok</a>
+              </div>
+            </li>
+          </ul>
+
+          <div class="local-cta-row">
+            <a href="https://wa.me/5493454125858?text=Hola%20Verde%20Olivo!%20Quería%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="btn btn-citrus">
+              Escribir por WhatsApp
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Corrientes+536,+Paran%C3%A1,+Entre+R%C3%ADos" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Cómo llegar en Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-medallion logo-medallion--md">
+          <img src="assets/logo/verde_olivo_logo_sm.webp" alt="Logo Verde Olivo" width="56" height="56" loading="lazy" />
+        </span>
+        <div>
+          <strong class="footer-title">Verde Olivo</strong>
+          <p>Verdulería &amp; Dietética · Corrientes 536, Paraná</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#ofertas">Ofertas</a>
+        <a href="#productos">Precios</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="https://wa.me/5493454125858" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.instagram.com/verdeolivo.ok/" target="_blank" rel="noopener noreferrer">@verdeolivo.ok</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Verde Olivo — Todos los derechos reservados.</span>
+      <span>Envío sin cargo en zona céntrica · 15% OFF jubilados y estudiantes</span>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer Overlay -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <!-- Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de pedido" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h3>Tu pedido</h3>
+        <span class="drawer-sub" id="drawerItemCount">0 productos</span>
+      </div>
+      <button class="icon-close" id="closeCartBtn" type="button" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="cart-options">
+        <label class="discount-toggle">
+          <input type="checkbox" id="discountCheckbox" />
+          <span>
+            <strong>15% OFF Jubilados / Estudiantes</strong>
+            <small>Presentar credencial o DNI al retirar o recibir.</small>
+          </span>
+        </label>
+
+        <div class="cart-location-summary">
+          <div>
+            <small id="cartModeLabel">🛵 Envío a domicilio</small>
+            <strong id="cartLocationText">Zona céntrica — Envío sin cargo</strong>
+          </div>
+          <button type="button" class="link-btn" id="editLocationBtn">Cambiar</button>
+        </div>
+
+        <label class="field-group field-group--compact">
+          <span>Notas del pedido (opcional)</span>
+          <textarea id="orderNotes" rows="2" placeholder="Ej: Bananas no muy maduras, tomates bien firmes..."></textarea>
+        </label>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="totals-row" id="subtotalRow">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0</strong>
+      </div>
+      <div class="totals-row totals-row--discount" id="discountRow" hidden>
+        <span>Descuento 15% OFF</span>
+        <strong id="cartDiscount">-$0</strong>
+      </div>
+      <div class="totals-row totals-row--total">
+        <span>Total estimado</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <p class="drawer-note" id="consultNote" hidden>* Incluye productos con precio a confirmar por WhatsApp.</p>
+
+      <a href="#" class="btn btn-citrus btn-full btn-lg" id="sendWhatsappBtn" target="_blank" rel="noopener noreferrer">
+        Enviar pedido por WhatsApp →
+      </a>
+      <button type="button" class="btn-clear" id="clearCartBtn">Vaciar pedido</button>
+    </div>
+  </aside>
+
+  <!-- Mobile Bottom Sticky Cart Bar -->
+  <button class="mobile-cart-bar" id="mobileCartBar" type="button" hidden>
+    <span class="mobile-cart-bar__left">
+      <span class="cart-badge" id="mobileCartCount">0</span>
+      <span>Ver mi pedido</span>
+    </span>
+    <strong id="mobileCartTotal">$0</strong>
+  </button>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/5493454125858?text=Hola%20Verde%20Olivo!%20Quiero%20hacer%20un%20pedido."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-fab"
+    aria-label="Pedir por WhatsApp al +54 9 345 412-5858"
+    title="Pedir por WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.93 9.85Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+  </a>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
