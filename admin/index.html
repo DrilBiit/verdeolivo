@@ -4,9 +4,234 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Panel de Precios — Verde Olivo</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo/logo_simplificado.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <style>
+      body {
+        background: #E6ECDC !important;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      }
+      /* Botón principal de login y barra superior */
+      [class*="LoginButton"],
+      [class*="ToolbarButton"] {
+        border-radius: 999px !important;
+      }
+      /* Etiquetas de campos más prolijas */
+      [class*="FieldLabel"] {
+        background: #384808 !important;
+        color: #F8F0E0 !important;
+        border-radius: 8px 8px 0 0 !important;
+        font-weight: 700 !important;
+      }
+      [class*="ControlContainer"] input,
+      [class*="ControlContainer"] select {
+        border-radius: 0 10px 10px 10px !important;
+      }
+      /* Bajar un poco el badge de Netlify */
+      [class*="CustomIconWrapper"] img {
+        max-height: 92px;
+      }
+    </style>
   </head>
   <body>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <script>
+      const h = window.h;
+
+      const formatARS = (n) =>
+        typeof n === 'number'
+          ? '$' + n.toLocaleString('es-AR')
+          : 'Sin precio';
+
+      const PreciosPreview = ({ entry }) => {
+        const data = entry.getIn(['data']).toJS();
+        const frutas = data.frutas || [];
+        const verduras = data.verduras || [];
+
+        const renderSection = (title, items) =>
+          h(
+            'div',
+            { style: { marginBottom: '22px' } },
+            h(
+              'h3',
+              {
+                style: {
+                  fontFamily: "'Fraunces', Georgia, serif",
+                  color: '#384808',
+                  fontSize: '20px',
+                  margin: '0 0 10px',
+                },
+              },
+              `${title} (${items.length})`
+            ),
+            h(
+              'div',
+              {
+                style: {
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+                  gap: '10px',
+                },
+              },
+              items.map((item, i) =>
+                h(
+                  'div',
+                  {
+                    key: i,
+                    style: {
+                      background: '#FFFDF7',
+                      border: item.revisar
+                        ? '1.5px dashed #FD9400'
+                        : '1px solid rgba(56,72,8,0.14)',
+                      borderRadius: '16px',
+                      padding: '12px 14px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '6px',
+                    },
+                  },
+                  h(
+                    'div',
+                    {
+                      style: {
+                        fontWeight: 700,
+                        color: '#232B06',
+                        fontSize: '15px',
+                      },
+                    },
+                    item.nombre || 'Sin nombre'
+                  ),
+                  h(
+                    'div',
+                    {
+                      style: {
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '6px',
+                      },
+                    },
+                    h(
+                      'span',
+                      {
+                        style: {
+                          background: item.precio ? '#FD9400' : '#D2BEA0',
+                          color: '#232B06',
+                          fontWeight: 800,
+                          fontSize: '13px',
+                          padding: '3px 9px',
+                          borderRadius: '999px',
+                        },
+                      },
+                      formatARS(item.precio)
+                    ),
+                    h(
+                      'span',
+                      {
+                        style: {
+                          fontSize: '12px',
+                          fontWeight: 600,
+                          color: '#384808',
+                          opacity: 0.8,
+                        },
+                      },
+                      item.unidad || ''
+                    )
+                  ),
+                  item.promo
+                    ? h(
+                        'span',
+                        {
+                          style: {
+                            background: '#709A23',
+                            color: '#232B06',
+                            fontWeight: 700,
+                            fontSize: '11px',
+                            padding: '2px 8px',
+                            borderRadius: '999px',
+                            width: 'fit-content',
+                          },
+                        },
+                        item.promo
+                      )
+                    : null,
+                  item.revisar
+                    ? h(
+                        'span',
+                        {
+                          style: {
+                            fontSize: '11px',
+                            fontWeight: 700,
+                            color: '#7A1C1C',
+                          },
+                        },
+                        '⚠ Pendiente de revisar'
+                      )
+                    : null
+                )
+              )
+            )
+          );
+
+        return h(
+          'div',
+          {
+            style: {
+              fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+              background: '#E6ECDC',
+              minHeight: '100vh',
+              padding: '22px',
+              color: '#232B06',
+            },
+          },
+          h(
+            'div',
+            {
+              style: {
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                marginBottom: '18px',
+                paddingBottom: '14px',
+                borderBottom: '1px solid rgba(56,72,8,0.16)',
+              },
+            },
+            h('img', {
+              src: '/assets/logo/logo_simplificado.svg',
+              style: { width: '48px', height: '48px', borderRadius: '50%' },
+            }),
+            h(
+              'div',
+              {},
+              h(
+                'h2',
+                {
+                  style: {
+                    fontFamily: "'Fraunces', Georgia, serif",
+                    color: '#384808',
+                    margin: 0,
+                    fontSize: '22px',
+                  },
+                },
+                'Vista previa — Lista de Precios'
+              ),
+              h(
+                'div',
+                { style: { fontSize: '12px', opacity: 0.8 } },
+                `Actualizado: ${data.actualizado || '-'} · Moneda: ${data.moneda || 'ARS'}`
+              )
+            )
+          ),
+          renderSection('Frutas', frutas),
+          renderSection('Verduras', verduras)
+        );
+      };
+
+      CMS.registerPreviewTemplate('precios', PreciosPreview);
+    </script>
   </body>
 </html>
