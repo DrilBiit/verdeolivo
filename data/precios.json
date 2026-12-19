@@ -1,0 +1,43 @@
+{
+  "moneda": "ARS",
+  "actualizado": "2026-12-19",
+  "nota": "Confirmar unidades (kg / unidad / atado) y precios marcados con revisar.",
+  "frutas": [
+    { "nombre": "Uva", "precio": 15000, "unidad": "kg" },
+    { "nombre": "Manzana", "precio": 4500, "unidad": "kg" },
+    { "nombre": "Banana", "precio": 4000, "unidad": "kg" },
+    { "nombre": "Pera", "precio": 3800, "unidad": "kg" },
+    { "nombre": "Naranja", "precio": 1500, "unidad": "kg", "promo": "2 kg x $2.200" },
+    { "nombre": "Mandarina", "precio": 1500, "unidad": "kg" },
+    { "nombre": "Kiwi", "precio": 10000, "unidad": "kg", "revisar": true },
+    { "nombre": "Manzana verde", "precio": 5600, "unidad": "kg" },
+    { "nombre": "Naranja ombligo", "precio": 2000, "unidad": "kg" },
+    { "nombre": "Ananá", "precio": 6500, "unidad": "confirmar" },
+    { "nombre": "Melón", "precio": 6500, "unidad": "confirmar" },
+    { "nombre": "Sandía", "precio": 2000, "unidad": "confirmar" },
+    { "nombre": "Durazno", "precio": 6500, "unidad": "kg" }
+  ],
+  "verduras": [
+    { "nombre": "Papa", "precio": 1600, "unidad": "kg" },
+    { "nombre": "Cebolla", "precio": 1700, "unidad": "kg" },
+    { "nombre": "Zanahoria", "precio": 1500, "unidad": "kg" },
+    { "nombre": "Zapallito", "precio": 1000, "unidad": "kg" },
+    { "nombre": "Rabanito", "precio": 2500, "unidad": "confirmar" },
+    { "nombre": "Zapallo cabutia", "precio": 4500, "unidad": "kg" },
+    { "nombre": "Zapallo anco", "precio": 3600, "unidad": "kg" },
+    { "nombre": "Limón", "precio": 3000, "unidad": "kg" },
+    { "nombre": "Tomate redondo", "precio": 3500, "unidad": "kg" },
+    { "nombre": "Tomate perita", "precio": 4000, "unidad": "kg" },
+    { "nombre": "Tomate cherry", "precio": 7500, "unidad": "kg" },
+    { "nombre": "Chaucha", "precio": 5000, "unidad": "kg" },
+    { "nombre": "Morrón", "precio": 6000, "unidad": "kg" },
+    { "nombre": "Pepino", "precio": null, "unidad": "confirmar", "revisar": true },
+    { "nombre": "Lechuga", "precio": 8000, "unidad": "kg", "revisar": true },
+    { "nombre": "Ajo", "precio": 1500, "unidad": "unidad", "revisar": true },
+    { "nombre": "Cebolla morada", "precio": 3500, "unidad": "kg" },
+    { "nombre": "Palta", "precio": 1400, "unidad": "confirmar", "revisar": true },
+    { "nombre": "Batata", "precio": 4500, "unidad": "kg" },
+    { "nombre": "Boniato", "precio": 4800, "unidad": "kg" },
+    { "nombre": "Rúcula", "precio": 1900, "unidad": "atado", "revisar": true }
+  ]
+}
