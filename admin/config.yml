@@ -1,0 +1,48 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: es
+media_folder: "assets/img"
+public_folder: "/assets/img"
+
+collections:
+  - name: "catalogo"
+    label: "Catálogo y Precios"
+    files:
+      - name: "precios"
+        label: "Lista de precios"
+        file: "data/precios.json"
+        format: "json"
+        fields:
+          - { label: "Moneda", name: "moneda", widget: "string", default: "ARS" }
+          - { label: "Última actualización", name: "actualizado", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
+          - { label: "Nota interna", name: "nota", widget: "string", required: false }
+          - label: "Frutas"
+            name: "frutas"
+            widget: "list"
+            summary: "{{fields.nombre}} — ${{fields.precio}} ({{fields.unidad}})"
+            fields:
+              - { label: "Nombre", name: "nombre", widget: "string" }
+              - { label: "Precio (sin puntos)", name: "precio", widget: "number", value_type: "int", required: false }
+              - label: "Unidad"
+                name: "unidad"
+                widget: "select"
+                options: ["kg", "unidad", "atado", "paquete", "confirmar"]
+                default: "kg"
+              - { label: "Promo (opcional)", name: "promo", widget: "string", required: false }
+              - { label: "Pendiente de revisar", name: "revisar", widget: "boolean", default: false, required: false }
+          - label: "Verduras"
+            name: "verduras"
+            widget: "list"
+            summary: "{{fields.nombre}} — ${{fields.precio}} ({{fields.unidad}})"
+            fields:
+              - { label: "Nombre", name: "nombre", widget: "string" }
+              - { label: "Precio (sin puntos)", name: "precio", widget: "number", value_type: "int", required: false }
+              - label: "Unidad"
+                name: "unidad"
+                widget: "select"
+                options: ["kg", "unidad", "atado", "paquete", "confirmar"]
+                default: "kg"
+              - { label: "Promo (opcional)", name: "promo", widget: "string", required: false }
+              - { label: "Pendiente de revisar", name: "revisar", widget: "boolean", default: false, required: false }
